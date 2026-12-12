@@ -93,7 +93,7 @@ footer{text-align:center;padding:18px;color:#687681;font-size:.8rem}\n.about-sec
       <div>
         <button id="randomBtn" type="button" class="active">Au hasard</button>
         <span style="margin-left:8px;">Par numéro</span>
-        <input id="numberInput" type="number" min="1" max="30" placeholder="1" aria-label="Numéro de série">
+        <input id="numberInput" type="number" min="1" max="60" placeholder="1" aria-label="Numéro de série">
       </div>
     </div>
     <div class="control-group">
@@ -141,6 +141,7 @@ const action=document.getElementById("action");
 const status=document.getElementById("status");
 const randomBtn=document.getElementById("randomBtn");
 const numberInput=document.getElementById("numberInput");
+numberInput.max=SERIES.length;
 const difficulty=document.getElementById("difficulty");
 const duration=document.getElementById("duration");
 const durationValue=document.getElementById("durationValue");
@@ -205,7 +206,7 @@ function reset(){
 
 function chooseSeries(){
   const n=Number(numberInput.value);
-  if(n>=1 && n<=30) return SERIES[n-1];
+  if(Number.isInteger(n) && n>=1 && n<=SERIES.length) return SERIES[n-1];
 
   if(difficulty.value!=="random"){
     const level=Number(difficulty.value);
